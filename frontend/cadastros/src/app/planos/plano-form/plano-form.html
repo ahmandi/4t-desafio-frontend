@@ -1,1 +1,89 @@
-<p>plano-form works!</p>
+<div class="form-page">
+  <div class="form-header">
+    <button mat-icon-button routerLink="/planos" class="back-button">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <div class="header-text">
+      <h1>{{ isEditing ? 'Editar Plano' : 'Novo Plano' }}</h1>
+      <p>{{ isEditing ? 'Atualize as informações do plano de saúde' : 'Preencha as informações do novo plano de saúde' }}</p>
+    </div>
+  </div>
+
+  <mat-card class="form-card">
+    <mat-card-content>
+      @if (loading) {
+        <div class="loading-overlay">
+          <mat-spinner diameter="40"></mat-spinner>
+          <p>Carregando...</p>
+        </div>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+        <!-- Nome -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Nome do Plano</mat-label>
+          <input
+            matInput
+            formControlName="nome"
+            placeholder="Ex: Plano Bronze"
+            autocomplete="off">
+          <mat-icon matPrefix>medical_services</mat-icon>
+          @if (form.get('nome')?.hasError('required') && form.get('nome')?.touched) {
+            <mat-error>O nome do plano é obrigatório</mat-error>
+          }
+        </mat-form-field>
+
+        <!-- Código ANS -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Código de Registro ANS</mat-label>
+
+          <mat-icon matPrefix>badge</mat-icon>
+          <span matPrefix>ANS-</span>
+
+          <input
+            matInput
+            formControlName="codigo_registro_ans"
+            placeholder="000000"
+            autocomplete="off"
+            inputmode="numeric"
+            maxlength="6"
+            (keypress)="allowDigits($event)"
+          >
+
+          <mat-error *ngIf="form.get('codigo_registro_ans')?.hasError('required') && form.get('codigo_registro_ans')?.touched">
+            O código ANS é obrigatório
+          </mat-error>
+
+          <mat-error *ngIf="form.get('codigo_registro_ans')?.hasError('pattern') && form.get('codigo_registro_ans')?.touched">
+            Código ANS inválido (formato: ANS-XXXXXX)
+          </mat-error>
+
+          <mat-hint>Digite apenas os 6 números do código</mat-hint>
+        </mat-form-field>
+
+        <!-- Ações -->
+        <div class="form-actions">
+          <button
+            mat-raised-button
+            color="primary"
+            type="submit"
+            [disabled]="form.invalid || loading"
+            class="btn-submit">
+            <mat-icon>{{ isEditing ? 'save' : 'add' }}</mat-icon>
+            {{ isEditing ? 'Salvar Alterações' : 'Criar Plano' }}
+          </button>
+
+          <button
+            mat-raised-button
+            type="button"
+            routerLink="/planos"
+            class="btn-cancel">
+            <mat-icon>close</mat-icon>
+            Cancelar
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

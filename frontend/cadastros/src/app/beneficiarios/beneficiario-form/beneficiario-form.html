@@ -1,1 +1,87 @@
-<p>beneficiario-form works!</p>
+<div class="form-page">
+
+  <h2>{{ isEditing ? 'Editar Beneficiário' : 'Novo Beneficiário' }}</h2>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+      <div class="form-group">
+        <label for="nome">Nome Completo</label>
+        <input
+          id="nome"
+          type="text"
+          formControlName="nome_completo"
+          placeholder="Digite o nome completo"
+        />
+
+        @if (form.get('nome_completo')?.touched && form.get('nome_completo')?.invalid) {
+          <small class="error">O nome é obrigatório.</small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="cpf">CPF</label>
+        <input
+          id="cpf"
+          type="text"
+          formControlName="cpf"
+          mask="000.000.000-00"
+          placeholder="000.000.000-00"
+        />
+
+        @if (form.get('cpf')?.touched && form.get('cpf')?.errors?.['cpf']) {
+          <small class="error">CPF inválido.</small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="nascimento">Data de Nascimento</label>
+        <input
+          id="nascimento"
+          type="date"
+          formControlName="data_nascimento"
+          [max]="maxDate"
+        />
+
+        @if (form.get('data_nascimento')?.touched && form.get('data_nascimento')?.invalid) {
+          <small class="error">Data de nascimento é obrigatória.</small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="plano">Plano</label>
+
+        <select id="plano" formControlName="planoId">
+          <option value="" disabled selected>Selecione um plano</option>
+
+          @for (plano of planos; track plano.id) {
+            <option [value]="plano.id">{{ plano.nome }}</option>
+          }
+        </select>
+
+        @if (form.get('planoId')?.touched && form.get('planoId')?.invalid) {
+          <small class="error">Selecione um plano.</small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="status">Status</label>
+
+        <select id="status" formControlName="status">
+          <option value="ATIVO">ATIVO</option>
+          <option value="INATIVO">INATIVO</option>
+        </select>
+      </div>
+
+      <div class="actions">
+        <button type="submit" [disabled]="form.invalid">
+          {{ isEditing ? 'Salvar alterações' : 'Cadastrar' }}
+        </button>
+
+        <button type="button" routerLink="/beneficiarios">
+          Cancelar
+        </button>
+      </div>
+
+    </form>
+
+</div>

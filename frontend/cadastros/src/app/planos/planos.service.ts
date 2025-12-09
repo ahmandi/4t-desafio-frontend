@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 export interface Plano {
-  id?: number;
+  id: number;
   nome: string;
   codigo_registro_ans: string;
 }
@@ -14,7 +14,7 @@ export interface Plano {
 export class PlanoService {
   private readonly API_URL = 'http://localhost:3000/planos';
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {}
 
   getPlanos(): Observable<Plano[]> {
     return this.http.get<Plano[]>(this.API_URL);

@@ -1,8 +1,30 @@
 {
   "planos": [
-    {"id": 1, "nome":"Plano Bronze","codigo_registro_ans":"ANS-100001"},
-    {"id": 2, "nome":"Plano Prata","codigo_registro_ans":"ANS-100002"},
-    {"id": 3, "nome":"Plano Ouro","codigo_registro_ans":"ANS-100003"}
+    {
+      "nome": "PLANO TESTE",
+      "codigo_registro_ans": "ANS-121212",
+      "id": 1
+    },
+    {
+      "nome": "Plano Prata",
+      "codigo_registro_ans": "ANS-3423",
+      "id": 2
+    },
+    {
+      "id": 3,
+      "nome": "Plano Ouro",
+      "codigo_registro_ans": "ANS-100003"
+    },
+    {
+      "nome": "plano rubi",
+      "codigo_registro_ans": "ANS-433453",
+      "id": 4
+    },
+    {
+      "nome": "plano pedra",
+      "codigo_registro_ans": "ANS-213213",
+      "id": 5
+    }
   ],
   "beneficiarios": [
     {
@@ -11,17 +33,17 @@
       "cpf": "11144477735",
       "data_nascimento": "1988-01-10",
       "status": "ATIVO",
-      "plano_id": 2,
+      "planoId": 2,
       "data_cadastro": "2025-01-10T10:30:00Z"
     },
     {
-      "id": 2,
-      "nome_completo": "Ana Souza",
+      "nome_completo": "Ana Souzaa",
       "cpf": "98765432100",
       "data_nascimento": "1995-09-03",
+      "planoId": 1,
       "status": "ATIVO",
-      "plano_id": 1,
-      "data_cadastro": "2025-02-15T11:00:00Z"
+      "data_cadastro": "2025-02-15T11:00:00Z",
+      "id": 2
     },
     {
       "id": 3,
@@ -29,7 +51,7 @@
       "cpf": "10987654321",
       "data_nascimento": "1992-07-22",
       "status": "INATIVO",
-      "plano_id": 3,
+      "planoId": 3,
       "data_cadastro": "2025-03-20T12:45:00Z"
     }
   ]

@@ -1,1 +1,73 @@
-<p>beneficiarios-lista works!</p>
+<div class="beneficiarios-list">
+  <button routerLink="/beneficiarios/novo">Novo Beneficiário</button>
+
+  @if (loading) {
+    <div class="loading">
+      Carregando beneficiários...
+    </div>
+  }
+
+  @if (!loading) {
+    <table class="beneficiarios-table">
+
+      <thead>
+        <tr>
+          <th>Nome Completo</th>
+          <th>CPF</th>
+          <th>Data de Nascimento</th>
+          <th>
+            <div class="filters">
+              <mat-form-field appearance="outline" class="status-filter">
+                <mat-label>Status</mat-label>
+                <mat-select [value]="selectedStatus" (selectionChange)="onStatusChange($event.value)">
+                  <mat-option value="">Todos</mat-option>
+                  <mat-option value="ATIVO">ATIVO</mat-option>
+                  <mat-option value="INATIVO">INATIVO</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+          </th>
+          <th>Plano</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (beneficiario of beneficiarios; track beneficiario.id) {
+          <tr>
+            <td>{{ beneficiario.nome_completo }}</td>
+            <td>{{ beneficiario.cpf | mask: '000.000.000-00' }}</td>
+            <td>{{ beneficiario.data_nascimento| date:'dd/MM/yyyy' }}</td>
+            <td>{{ beneficiario.status }}</td>
+            <td>{{ beneficiario.plano?.nome ?? 'N/A' }}</td>
+            <td>
+              <button
+                type="button"
+                class="btn-editar"
+                [routerLink]="['/beneficiarios/editar', beneficiario.id]"
+              >
+                Editar
+              </button>
+
+              <button
+                type="button"
+                class="btn-excluir"
+                (click)="onDelete(beneficiario.id)"
+              >
+                Excluir
+              </button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="7" class="no-data">
+              Nenhum beneficiário encontrado.
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+
+</div>
+

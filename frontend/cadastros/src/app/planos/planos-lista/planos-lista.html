@@ -1,1 +1,42 @@
-<p>planos-lista works!</p>
+<div class="planos-list">
+  <button routerLink="/planos/novo">Novo Plano</button>
+
+  @if (loading) {
+    <div class="loading">
+      Carregando planos...
+    </div>
+  }
+
+  @if (!loading) {
+    <table class="planos-table">
+
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Código ANS</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (plano of planos; track plano.id) {
+          <tr>
+            <td>{{ plano.nome }}</td>
+            <td>{{ plano.codigo_registro_ans }}</td>
+            <td>
+              <button [routerLink]="['/planos/editar', plano.id]">Editar</button>
+              <button (click)="onDelete(plano.id)">Excluir</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="3" class="no-data">
+              Nenhum plano encontrado.
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+  }
+</div>

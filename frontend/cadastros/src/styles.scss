@@ -1,1 +1,170 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+
+$custom-primary: (
+  50: #e0f7fa,
+  100: #b2ebf2,
+  200: #80deea,
+  300: #4dd0e1,
+  400: #26c6da,
+  500: #00bcd4,
+  600: #00acc1,
+  700: #0097a7,
+  800: #00838f,
+  900: #006064,
+  contrast: (
+    50: rgba(black, 0.87),
+    100: rgba(black, 0.87),
+    200: rgba(black, 0.87),
+    300: rgba(black, 0.87),
+    400: rgba(black, 0.87),
+    500: white,
+    600: white,
+    700: white,
+    800: white,
+    900: white,
+  )
+);
+
+$custom-accent: (
+  50: #e8f5e9,
+  100: #c8e6c9,
+  200: #a5d6a7,
+  300: #81c784,
+  400: #66bb6a,
+  500: #4caf50,
+  600: #43a047,
+  700: #388e3c,
+  800: #2e7d32,
+  900: #1b5e20,
+  contrast: (
+    50: rgba(black, 0.87),
+    100: rgba(black, 0.87),
+    200: rgba(black, 0.87),
+    300: rgba(black, 0.87),
+    400: rgba(black, 0.87),
+    500: white,
+    600: white,
+    700: white,
+    800: white,
+    900: white,
+  )
+);
+
+html {
+  @include mat.theme((
+    color: (
+      primary: $custom-primary,
+      tertiary: $custom-accent,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
+body {
+  color-scheme: light;
+  background: linear-gradient(135deg, #1a2332 0%, #2d3e50 100%);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+  margin: 0;
+  min-height: 100vh;
+}
+
+html, body {
+  height: 100%;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+  margin: 20px 0;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #26c6da 0%, #00bcd4 100%);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(38, 198, 218, 0.4);
+  }
+}
+
+.btn-danger {
+  background: #f44336;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: #d32f2f;
+  }
+}
+
+.btn-secondary {
+  background: #78909c;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: #546e7a;
+  }
+}
+
+#toast-container {
+  &.toast-top-right {
+    top: 80px;
+    right: 20px;
+  }
+}
+
+.toast-container {
+  .ngx-toastr {
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    padding: 16px 20px;
+    font-family: Roboto, "Helvetica Neue", sans-serif;
+
+    .toast-title {
+      font-weight: 600;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .toast-message {
+      font-size: 14px;
+      opacity: 0.95;
+    }
+  }
+
+  .toast-success {
+    background: linear-gradient(135deg, #4caf50 0%, #66bb6a 100%);
+  }
+
+  .toast-error {
+    background: linear-gradient(135deg, #f44336 0%, #e57373 100%);
+  }
+
+  .toast-info {
+    background: linear-gradient(135deg, #2196f3 0%, #64b5f6 100%);
+  }
+
+  .toast-warning {
+    background: linear-gradient(135deg, #ff9800 0%, #ffb74d 100%);
+  }
+}

@@ -37,8 +37,8 @@ describe('PlanoService', () => {
   });
 
   it('createPlano() deve chamar POST /planos com payload correto e retornar o plano criado', () => {
-    const newPlano: Plano = { nome: 'Plano Novo', codigo_registro_ans: 'ANS-9999' };
-    const returnedPlano: Plano = { id: 3, ...newPlano };
+    const newPlano: Plano = { id: 3, nome: 'Plano Novo', codigo_registro_ans: 'ANS-1000006' };
+    const returnedPlano: Plano = { ...newPlano };
 
     service.createPlano(newPlano).subscribe(plano => {
       expect(plano).toEqual(returnedPlano);
