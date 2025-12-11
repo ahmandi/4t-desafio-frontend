@@ -1,3 +1,6 @@
+@use "styles" as colors;
+@use "sass:map";
+
 .planos-list {
   max-width: 1200px;
   margin: 0 auto;
@@ -89,12 +92,20 @@
   }
 
   tbody {
+    tr:nth-child(even) {
+      background: map.get(colors.$custom-accent, 200);
+    }
+
+    tr:nth-child(odd) {
+      background: map.get(colors.$custom-accent, 100);
+    }
+
     tr {
       transition: all 0.2s ease;
       border-bottom: 1px solid #f0f0f0;
 
       &:hover {
-        background: linear-gradient(90deg, #f8feff 0%, #ffffff 100%);
+        background: map.get(colors.$custom-accent, 400);
         transform: scale(1.005);
         box-shadow: 0 2px 8px rgba(38, 198, 218, 0.1);
       }
@@ -106,24 +117,9 @@
       td {
         padding: 20px 24px;
         font-size: 15px;
-        color: #424242;
+        font-weight: 500;
+        color: #000000;
         vertical-align: middle;
-
-        &:nth-child(1) {
-          font-weight: 500;
-          color: #1a2332;
-        }
-
-        &:nth-child(2) {
-          font-family: 'Courier New', monospace;
-          color: #00838f;
-          font-weight: 500;
-          background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%);
-          background-clip: text;
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          font-size: 14px;
-        }
 
         &:last-child {
           text-align: center;

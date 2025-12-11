@@ -1,3 +1,73 @@
+.sidenav-container {
+  height: 100vh;
+  width: 100%;
+}
+
+.mobile-sidenav {
+  width: 280px;
+  background: linear-gradient(180deg, #1a2332 0%, #2d3e50 100%);
+
+  .sidenav-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+    .brand-icon {
+      color: #26c6da;
+      font-size: 28px;
+      width: 28px;
+      height: 28px;
+    }
+
+    span {
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      flex: 1;
+    }
+
+    .close-btn {
+      color: rgba(255, 255, 255, 0.8);
+    }
+  }
+
+  ::ng-deep {
+    .mat-mdc-list-item {
+      color: rgba(255, 255, 255, 0.8);
+      margin: 4px 8px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+      }
+
+      &.active {
+        background: linear-gradient(135deg, #26c6da 0%, #00bcd4 100%);
+        color: white;
+
+        .mat-icon {
+          color: white;
+        }
+      }
+
+      .mat-icon {
+        color: #26c6da;
+        margin-right: 16px;
+      }
+    }
+
+    .mat-divider {
+      border-color: rgba(255, 255, 255, 0.1);
+      margin: 8px 0;
+    }
+  }
+}
+
 .navbar {
   background: linear-gradient(135deg, #1a2332 0%, #2d3e50 100%);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
@@ -15,6 +85,17 @@
   align-items: center;
   justify-content: space-between;
   height: 64px;
+  gap: 16px;
+}
+
+.hamburger-btn {
+  color: white !important;
+  display: none;
+  margin-right: 8px;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
 }
 
 .navbar-brand {
@@ -23,6 +104,7 @@
   gap: 12px;
   cursor: pointer;
   transition: transform 0.2s ease;
+  flex-shrink: 0;
 
   &:hover {
     transform: scale(1.02);
@@ -40,6 +122,7 @@
     font-size: 20px;
     font-weight: 600;
     letter-spacing: -0.5px;
+    white-space: nowrap;
   }
 }
 
@@ -67,6 +150,10 @@
     height: 20px;
   }
 
+  span {
+    white-space: nowrap;
+  }
+
   &:hover {
     background: rgba(255, 255, 255, 0.1) !important;
     color: white !important;
@@ -82,6 +169,7 @@
 .github-link {
   color: rgba(255, 255, 255, 0.8) !important;
   transition: all 0.3s ease !important;
+  flex-shrink: 0;
 
   &:hover {
     color: white !important;
@@ -99,28 +187,28 @@
 }
 
 @media (max-width: 768px) {
-  .navbar-container {
-    padding: 0 16px;
+  .hamburger-btn {
+    display: block !important;
   }
 
-  .navbar-brand .brand-text {
-    display: none;
+  .navbar-container {
+    padding: 0 16px;
+    justify-content: flex-start;
+  }
+
+  .navbar-brand {
+    flex: 1;
+
+    .brand-text {
+      font-size: 18px;
+    }
   }
 
   .navbar-menu {
-    gap: 4px;
+    display: none !important;
   }
 
-  .nav-link {
-    padding: 8px 12px !important;
-    font-size: 14px !important;
-
-    span {
-      display: none;
-    }
-
-    mat-icon {
-      margin: 0 !important;
-    }
+  .github-link {
+    display: none !important;
   }
 }

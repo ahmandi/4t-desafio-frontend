@@ -1,11 +1,6 @@
 {
   "planos": [
     {
-      "nome": "PLANO TESTE",
-      "codigo_registro_ans": "ANS-121212",
-      "id": 1
-    },
-    {
       "nome": "Plano Prata",
       "codigo_registro_ans": "ANS-3423",
       "id": 2
@@ -24,6 +19,11 @@
       "nome": "plano pedra",
       "codigo_registro_ans": "ANS-213213",
       "id": 5
+    },
+    {
+      "nome": "Plano Gold Plus",
+      "codigo_registro_ans": "ANS-123123",
+      "id": 6
     }
   ],
   "beneficiarios": [
@@ -35,15 +35,6 @@
       "status": "ATIVO",
       "planoId": 2,
       "data_cadastro": "2025-01-10T10:30:00Z"
-    },
-    {
-      "nome_completo": "Ana Souzaa",
-      "cpf": "98765432100",
-      "data_nascimento": "1995-09-03",
-      "planoId": 1,
-      "status": "ATIVO",
-      "data_cadastro": "2025-02-15T11:00:00Z",
-      "id": 2
     },
     {
       "id": 3,

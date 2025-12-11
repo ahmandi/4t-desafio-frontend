@@ -149,6 +149,7 @@ form {
 
   .mat-mdc-floating-label {
     color: #78909c;
+    padding-bottom: 4px;
   }
 
   .mat-focused .mat-mdc-floating-label {
@@ -200,7 +201,7 @@ form {
     color: #424242;
 
     &:hover:not(:disabled) {
-      background: #eeeeee;
+      background: linear-gradient(135deg, #f44336 0%, #e57373 100%);
       transform: translateY(-2px);
       box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     }

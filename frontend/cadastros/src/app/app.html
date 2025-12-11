@@ -1,53 +1,95 @@
-<nav class="navbar">
-  <div class="navbar-container">
-    <div class="navbar-brand" routerLink="/">
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav #drawer mode="over" class="mobile-sidenav">
+    <div class="sidenav-header">
       <mat-icon class="brand-icon">local_hospital</mat-icon>
-      <span class="brand-text">Sistema de Cadastros</span>
+      <span>Sistema de Cadastros</span>
+      <button mat-icon-button (click)="drawer.close()" class="close-btn">
+        <mat-icon>close</mat-icon>
+      </button>
     </div>
 
-    <div class="navbar-menu">
-      <a
-        mat-button
-        routerLink="/"
-        routerLinkActive="active"
-        [routerLinkActiveOptions]="{exact: true}"
-        class="nav-link">
-        <mat-icon>home</mat-icon>
-        Home
+    <mat-nav-list>
+      <a mat-list-item routerLink="/" (click)="drawer.close()" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+        <mat-icon matListItemIcon>home</mat-icon>
+        <span matListItemTitle>Home</span>
       </a>
-      <a
-        mat-button
-        routerLink="/planos"
-        routerLinkActive="active"
-        class="nav-link">
-        <mat-icon>medical_services</mat-icon>
-        Planos
+      <a mat-list-item routerLink="/planos" (click)="drawer.close()" routerLinkActive="active">
+        <mat-icon matListItemIcon>medical_services</mat-icon>
+        <span matListItemTitle>Planos</span>
       </a>
-      <a
-        mat-button
-        routerLink="/beneficiarios"
-        routerLinkActive="active"
-        class="nav-link">
-        <mat-icon>people</mat-icon>
-        Beneficiários
+      <a mat-list-item routerLink="/beneficiarios" (click)="drawer.close()" routerLinkActive="active">
+        <mat-icon matListItemIcon>people</mat-icon>
+        <span matListItemTitle>Beneficiários</span>
       </a>
-    </div>
+      <mat-divider></mat-divider>
+      <a mat-list-item href="https://github.com/ahmandi" target="_blank" rel="noopener">
+        <mat-icon matListItemIcon>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+        </mat-icon>
+        <span matListItemTitle>GitHub</span>
+      </a>
+    </mat-nav-list>
+  </mat-sidenav>
 
-    <a
-      href="https://github.com/ahmandi"
-      target="_blank"
-      rel="noopener"
-      mat-icon-button
-      class="github-link">
-      <mat-icon>
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-        </svg>
-      </mat-icon>
-    </a>
-  </div>
-</nav>
+  <mat-sidenav-content>
+    <nav class="navbar">
+      <div class="navbar-container">
+        <button mat-icon-button class="hamburger-btn" (click)="drawer.toggle()">
+          <mat-icon>menu</mat-icon>
+        </button>
 
-<main class="main-content">
-  <router-outlet />
-</main>
+        <div class="navbar-brand" routerLink="/">
+          <mat-icon class="brand-icon">local_hospital</mat-icon>
+          <span class="brand-text">Sistema de Cadastros</span>
+        </div>
+
+        <div class="navbar-menu">
+          <a
+            mat-button
+            routerLink="/"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{exact: true}"
+            class="nav-link">
+            <mat-icon>home</mat-icon>
+            <span>Home</span>
+          </a>
+          <a
+            mat-button
+            routerLink="/planos"
+            routerLinkActive="active"
+            class="nav-link">
+            <mat-icon>medical_services</mat-icon>
+            <span>Planos</span>
+          </a>
+          <a
+            mat-button
+            routerLink="/beneficiarios"
+            routerLinkActive="active"
+            class="nav-link">
+            <mat-icon>people</mat-icon>
+            <span>Beneficiários</span>
+          </a>
+        </div>
+
+        <a
+          href="https://github.com/ahmandi"
+          target="_blank"
+          rel="noopener"
+          mat-icon-button
+          class="github-link">
+          <mat-icon>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+          </mat-icon>
+        </a>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <router-outlet />
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>
