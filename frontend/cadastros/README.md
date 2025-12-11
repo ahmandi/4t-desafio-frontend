@@ -1,59 +1,147 @@
-# Cadastros
+# Sistema de Cadastro de Planos e Beneficiários
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.12.
+## Descrição
 
-## Development server
+Sistema completo de gerenciamento de planos de saúde e beneficiários desenvolvido em Angular 20. A aplicação implementa operações CRUD com validações robustas, interface responsiva e arquitetura modular seguindo práticas de Clean Code.
 
-To start a local development server, run:
+## Funcionalidades principais:
 
-```bash
-ng serve
-```
+- **Gestão de Planos**: Cadastro, edição, listagem e exclusão de planos de saúde com validação de código ANS
+- **Gestão de Beneficiários**: Cadastro, edição, listagem e exclusão de beneficiários com validação de CPF
+- **Filtros Avançados**: Filtragem de beneficiários por status e plano associado
+- **Validações**: CPF, código ANS, Data, campos obrigatórios e máscaras de entrada
+- **Interface Responsiva**: Design adaptativo com Angular Material
+- **Feedback ao Usuário**: Notificações Toastr para todas as operações
+- **Testes Unitários**: Cobertura abrangente de serviços e componentes
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Tecnologias
 
-## Code scaffolding
+- **Frontend**: Angular 20, TypeScript, SCSS
+- **UI Framework**: Angular Material
+- **Formulários**: Reactive Forms
+- **Testes**: Jasmine, Karma
+- **Mock API**: json-server
+- **Ferramentas**: RxJS, ESLint
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Pré-requisitos
 
-```bash
-ng generate component component-name
-```
+- Node.js 18 ou superior
+- npm 9 ou superior
+- Angular CLI 20
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Instalação
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+1. Clone o repositório:
 
 ```bash
-ng test
+git clone git@github.com:ahmandi/4t-desafio-frontend.git
+cd frontend\cadastros
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+2. Instale as dependências:
 
 ```bash
-ng e2e
+npm install
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+---
 
-## Additional Resources
+## Rodando a aplicação
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+1. Inicie o json-server (mock da API):
+
+```bash
+npm run mock-api
+```
+
+O mock será servido em: `http://localhost:3000`.
+
+2. Inicie o Angular:
+
+```bash
+npm start
+```
+
+3. Acesse:
+
+Aplicação: http://localhost:4200
+API Mock: http://localhost:3000
+
+
+## Estrutura da API Mock
+
+O json-server simula uma API REST completa com os seguintes endpoints:
+
+GET /planos - Lista todos os planos
+
+GET /beneficiarios?_expand=plano - Lista beneficiários com dados do plano
+
+Consultar mock-api/db.json para o schema completo
+
+## Rodando os testes
+
+Execute:
+
+```bash
+npm test
+```
+
+## Cobertura de Testes
+
+* Serviços: Testes de chamadas HTTP com HttpClientTestingModule
+* Componentes de Formulário: Validações e interações com Reactive Forms
+* Componentes de Lista: Operações CRUD e filtros
+* Navegação: Testes de roteamento com RouterTestingModule
+
+## Estrutura do Projeto
+
+* `/src/app/beneficiarios` – Módulo, lista e formulário de beneficiários
+* `/src/app/planos` – Módulo, lista e formulário de planos
+* `/src/app/shared` – Componentes reutilizáveis, como `DeleteDialogComponent` e SharedModule com Angular Material
+* `/mock-api/db.json` – Base de dados mock para json-server
+
+## Validações e Máscaras
+
+# Beneficiários
+
+* CPF: 11 dígitos com validação algorítmica e máscara visual
+* Data de Nascimento: Máscara DD/MM/AAAA e validação de idade
+* Campos Obrigatórios: Nome completo, status, plano
+
+# Planos
+
+* Código ANS: 6 dígitos com prefixo "ANS-" na visualização
+* Nome do Plano: Mínimo 3 caracteres
+  
+
+## Decisões Técnicas
+
+# Arquitetura
+
+* Lazy Loading: Módulos independentes para melhor performance
+* Shared Module: Centralização de imports do Angular Material
+* Serviços Reativos: Padrão Observable para todas as chamadas HTTP
+
+# Componentes
+
+* DeleteDialogComponent: Componente standalone reutilizável para confirmações
+* Formulários: Reactive Forms com validações customizadas
+* Separação de Responsabilidades: Componentes focados em uma única funcionalidade
+
+# Tratamento de Erros
+
+* Interceptors para tratamento global de erros HTTP
+* Feedback visual consistente com ToastrService
+* Logging de erros no console para debug
+
+## Scripts disponíveis
+
+```bash
+npm start              # Inicia servidor de desenvolvimento
+npm test               # Executa testes unitários
+npm run mock-api       # Inicia json-server
+```
+
+## Apresentação e explicação técnica
+
+O uso de testes unitários garante que serviços e formulários se comportem corretamente. Modais de exclusão são standalone, reutilizáveis e isolados. Os dados são servidos por um mock JSON (`json-server`), simulando um backend REST completo.

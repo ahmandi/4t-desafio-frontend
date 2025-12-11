@@ -1,0 +1,65 @@
+.delete-dialog {
+  background: white;
+  padding: 1.2rem;
+  gap: 1rem;
+  display: flex;
+  flex-direction: column;
+  font-size: 16px;
+
+  h2 {
+    margin: 0 0 0.5rem 0;
+  }
+
+  p {
+    margin: 0 0 1rem 0;
+  }
+
+  .mat-mdc-dialog-surface {
+    border-radius: 16px;
+  }
+
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+
+    button {
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+
+      &:first-child {
+        background: rgb(163, 155, 155);
+        color: black;
+        box-shadow: 0 2px 8px rgba(38, 198, 218, 0.2);
+
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 4px 12px rgba(38, 198, 218, 0.3);
+        }
+      }
+
+      &:last-child {
+        background: linear-gradient(135deg, #f44336 0%, #e57373 100%);
+        color: white;
+        box-shadow: 0 2px 8px rgba(244, 67, 54, 0.2);
+
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 4px 12px rgba(244, 67, 54, 0.3);
+        }
+      }
+
+      &:active {
+        transform: translateY(0);
+      }
+    }
+  }
+}

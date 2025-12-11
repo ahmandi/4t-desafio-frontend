@@ -169,3 +169,13 @@ html, body {
     background: linear-gradient(135deg, #ff9800 0%, #ffb74d 100%);
   }
 }
+
+.benef-select-panel.mat-mdc-select-panel {
+  --mat-select-panel-background-color: white !important;
+  padding: 0 !important;
+}
+
+.benef-select-panel.mat-mdc-select-panel .mat-mdc-option:hover,
+.benef-select-panel.mat-mdc-select-panel .mdc-list-item:hover {
+  background-color: #dbdbdb !important;
+}

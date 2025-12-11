@@ -1,6 +1,8 @@
 import { Component } from '@angular/core';
 import { Plano, PlanoService } from '../planos.service';
 import { ToastrService } from 'ngx-toastr';
+import { MatDialog } from '@angular/material/dialog';
+import { DeleteDialogComponent } from '../../shared/delete-dialog/delete-dialog';
 
 @Component({
   selector: 'app-planos-lista',
@@ -15,7 +17,8 @@ export class PlanosListaComponent {
 
   constructor(
     private planoService: PlanoService,
-    private toastr: ToastrService
+    private toastr: ToastrService,
+    private dialog: MatDialog
   ) {}
 
   ngOnInit(): void {
@@ -41,20 +44,25 @@ export class PlanosListaComponent {
   }
 
   onDelete(id?: number): void {
-    if (id == null) return;
+    if (!id) return;
 
-    if (!confirm('Este plano será deletado. Deseja continuar?')) {
-      return;
-    }
+    const dialogRef = this.dialog.open(DeleteDialogComponent, {
+      width: '400px',
+      data: { message: 'Deseja realmente excluir um plano?' }
+    });
 
-    this.planoService.deletePlano(id).subscribe({
-      next: () => {
-        this.toastr.success('Plano excluído com sucesso!');
-        this.loadPlanos();
-      },
-      error: err => {
-        console.error('Erro ao excluir plano', err);
-        this.toastr.error('Erro ao excluir plano.');
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.planoService.deletePlano(id).subscribe({
+          next: () => {
+            this.toastr.success('Plano excluído com sucesso!');
+            this.loadPlanos();
+          },
+          error: err => {
+            console.error('Erro ao excluir plano', err);
+            this.toastr.error('Erro ao excluir plano.');
+          }
+        });
       }
     });
   }

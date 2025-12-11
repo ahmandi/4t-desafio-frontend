@@ -21,23 +21,22 @@ describe('PlanoService', () => {
   });
 
   it('getPlanos() deve chamar GET /planos e retornar corpo e URL corretos', () => {
-    const dummyPlanos: Plano[] = [
-      { id: 1, nome: 'Plano A', codigo_registro_ans: 'ANS-0001' },
-      { id: 2, nome: 'Plano B', codigo_registro_ans: 'ANS-0002' }
+    const mockData: Plano[] = [
+      { id: 1, nome: 'Plano A', codigo_registro_ans: 'ANS-1000001' },
+      { id: 2, nome: 'Plano B', codigo_registro_ans: 'ANS-1000002' }
     ];
 
     service.getPlanos().subscribe(planos => {
-      expect(planos.length).toBe(2);
-      expect(planos).toEqual(dummyPlanos);
+      expect(planos).toEqual(mockData);
     });
 
     const req = httpMock.expectOne(API_URL);
     expect(req.request.method).toBe('GET');
-    req.flush(dummyPlanos);
+    req.flush(mockData);
   });
 
   it('createPlano() deve chamar POST /planos com payload correto e retornar o plano criado', () => {
-    const newPlano: Plano = { id: 3, nome: 'Plano Novo', codigo_registro_ans: 'ANS-1000006' };
+    const newPlano: Plano = { id: 3, nome: 'Plano Rubi', codigo_registro_ans: 'ANS-1000003' };
     const returnedPlano: Plano = { ...newPlano };
 
     service.createPlano(newPlano).subscribe(plano => {
@@ -48,5 +47,40 @@ describe('PlanoService', () => {
     expect(req.request.method).toBe('POST');
     expect(req.request.body).toEqual(newPlano);
     req.flush(returnedPlano);
+  });
+
+  it('getPlano() deve chamar GET /planos/:id e retornar o plano correto', () => {
+    const plano: Plano = { id: 1, nome: 'Plano Rubi', codigo_registro_ans: 'ANS-100003' };
+
+    service.getPlano(1).subscribe(res => {
+      expect(res).toEqual(plano);
+    });
+
+    const req = httpMock.expectOne(`${API_URL}/1`);
+    expect(req.request.method).toBe('GET');
+    req.flush(plano);
+  });
+
+  it('updatePlano() deve chamar PUT /planos/:id com payload correto', () => {
+    const planoAtualizado: Plano = { id: 1, nome: 'Plano Bronze Plus', codigo_registro_ans: 'ANS-100001' };
+
+    service.updatePlano(1, planoAtualizado).subscribe(res => {
+      expect(res).toEqual(planoAtualizado);
+    });
+
+    const req = httpMock.expectOne(`${API_URL}/1`);
+    expect(req.request.method).toBe('PUT');
+    expect(req.request.body).toEqual(planoAtualizado);
+    req.flush(planoAtualizado);
+  });
+
+  it('deletePlano() deve chamar DELETE /planos/:id', () => {
+    service.deletePlano(2).subscribe(response => {
+      expect(response).toBeTruthy();
+    });
+
+    const req = httpMock.expectOne(`${API_URL}/2`);
+    expect(req.request.method).toBe('DELETE');
+    req.flush({ success: true });
   });
 });

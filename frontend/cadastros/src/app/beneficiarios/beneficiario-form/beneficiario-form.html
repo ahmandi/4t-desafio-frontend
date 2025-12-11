@@ -1,87 +1,132 @@
 <div class="form-page">
+  <div class="form-header">
+    <button mat-icon-button routerLink="/beneficiarios" class="back-button">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <div class="header-text">
+      <h1>{{ isEditing ? 'Editar Beneficiário' : 'Novo Beneficiário' }}</h1>
+      <p>{{ isEditing ? 'Atualize as informações do beneficiário' : 'Preencha as informações do novo beneficiário' }}</p>
+    </div>
+  </div>
 
-  <h2>{{ isEditing ? 'Editar Beneficiário' : 'Novo Beneficiário' }}</h2>
+  <mat-card class="form-card">
+    <mat-card-content>
+      @if (loading) {
+        <div class="loading-overlay">
+          <mat-spinner diameter="40"></mat-spinner>
+          <p>Carregando...</p>
+        </div>
+      }
 
-    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
 
-      <div class="form-group">
-        <label for="nome">Nome Completo</label>
-        <input
-          id="nome"
-          type="text"
-          formControlName="nome_completo"
-          placeholder="Digite o nome completo"
-        />
-
-        @if (form.get('nome_completo')?.touched && form.get('nome_completo')?.invalid) {
-          <small class="error">O nome é obrigatório.</small>
-        }
-      </div>
-
-      <div class="form-group">
-        <label for="cpf">CPF</label>
-        <input
-          id="cpf"
-          type="text"
-          formControlName="cpf"
-          mask="000.000.000-00"
-          placeholder="000.000.000-00"
-        />
-
-        @if (form.get('cpf')?.touched && form.get('cpf')?.errors?.['cpf']) {
-          <small class="error">CPF inválido.</small>
-        }
-      </div>
-
-      <div class="form-group">
-        <label for="nascimento">Data de Nascimento</label>
-        <input
-          id="nascimento"
-          type="date"
-          formControlName="data_nascimento"
-          [max]="maxDate"
-        />
-
-        @if (form.get('data_nascimento')?.touched && form.get('data_nascimento')?.invalid) {
-          <small class="error">Data de nascimento é obrigatória.</small>
-        }
-      </div>
-
-      <div class="form-group">
-        <label for="plano">Plano</label>
-
-        <select id="plano" formControlName="planoId">
-          <option value="" disabled selected>Selecione um plano</option>
-
-          @for (plano of planos; track plano.id) {
-            <option [value]="plano.id">{{ plano.nome }}</option>
+        <!-- Nome Completo -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Nome Completo</mat-label>
+          <input
+            matInput
+            formControlName="nome_completo"
+            placeholder="Ex: João Silva"
+            autocomplete="off">
+          <mat-icon matPrefix>person</mat-icon>
+          @if (form.get('nome_completo')?.hasError('required') && form.get('nome_completo')?.touched) {
+            <mat-error>O nome completo é obrigatório</mat-error>
           }
-        </select>
+        </mat-form-field>
 
-        @if (form.get('planoId')?.touched && form.get('planoId')?.invalid) {
-          <small class="error">Selecione um plano.</small>
-        }
-      </div>
+        <!-- CPF -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>CPF</mat-label>
+          <input
+            matInput
+            formControlName="cpf"
+            mask="000.000.000-00"
+            [showMaskTyped]="true"
+            [dropSpecialCharacters]="true"
+            placeholder="000.000.000-00"
+            autocomplete="off">
+          <mat-icon matPrefix>badge</mat-icon>
+          @if (form.get('cpf')?.hasError('required') && form.get('cpf')?.touched) {
+            <mat-error>O CPF é obrigatório</mat-error>
+          }
+          @if (form.get('cpf')?.hasError('cpf') && form.get('cpf')?.touched) {
+            <mat-error>CPF inválido</mat-error>
+          }
+          <mat-hint>Digite os 11 números do CPF</mat-hint>
+        </mat-form-field>
 
-      <div class="form-group">
-        <label for="status">Status</label>
+        <!-- Data de Nascimento -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Data de Nascimento</mat-label>
 
-        <select id="status" formControlName="status">
-          <option value="ATIVO">ATIVO</option>
-          <option value="INATIVO">INATIVO</option>
-        </select>
-      </div>
+          <input
+            matInput
+            [matDatepicker]="picker"
+            formControlName="data_nascimento"
+            [max]="maxDateObj"
+            placeholder="DD/MM/AAAA"
+            autocomplete="off"
+            (input)="onMask($event)"
+          >
 
-      <div class="actions">
-        <button type="submit" [disabled]="form.invalid">
-          {{ isEditing ? 'Salvar alterações' : 'Cadastrar' }}
-        </button>
+          <mat-datepicker-toggle matIconPrefix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
 
-        <button type="button" routerLink="/beneficiarios">
-          Cancelar
-        </button>
-      </div>
+          @if (form.get('data_nascimento')?.hasError('required') && form.get('data_nascimento')?.touched) {
+            <mat-error>A data de nascimento é obrigatória</mat-error>
+          }
+        </mat-form-field>
 
-    </form>
+        <!-- Status -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Status</mat-label>
+          <mat-select formControlName="status" panelClass="benef-select-panel">
+            <mat-option value="ATIVO">Ativo</mat-option>
+            <mat-option value="INATIVO">Inativo</mat-option>
+          </mat-select>
+          <mat-icon matPrefix>toggle_on</mat-icon>
+          @if (form.get('status')?.hasError('required') && form.get('status')?.touched) {
+            <mat-error>O status é obrigatório</mat-error>
+          }
+        </mat-form-field>
 
+        <!-- Plano -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Plano de Saúde</mat-label>
+          <mat-select formControlName="planoId" panelClass="benef-select-panel">
+            <mat-option value="">Selecione um plano</mat-option>
+            @for (plano of planos; track plano.id) {
+              <mat-option [value]="plano.id">{{ plano.nome }}</mat-option>
+            }
+          </mat-select>
+          <mat-icon matPrefix>medical_services</mat-icon>
+          @if (form.get('planoId')?.hasError('required') && form.get('planoId')?.touched) {
+            <mat-error>O plano de saúde é obrigatório</mat-error>
+          }
+        </mat-form-field>
+
+        <!-- Ações -->
+        <div class="form-actions">
+          <button
+            mat-raised-button
+            color="primary"
+            type="submit"
+            [disabled]="form.invalid || loading"
+            class="btn-submit">
+            <mat-icon>{{ isEditing ? 'save' : 'add' }}</mat-icon>
+            {{ isEditing ? 'Salvar Alterações' : 'Criar Beneficiário' }}
+          </button>
+
+          <button
+            mat-raised-button
+            type="button"
+            routerLink="/beneficiarios"
+            class="btn-cancel">
+            <mat-icon>close</mat-icon>
+            Cancelar
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
 </div>

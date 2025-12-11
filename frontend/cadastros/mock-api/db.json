@@ -1,30 +1,8 @@
 {
   "planos": [
-    {
-      "nome": "Plano Prata",
-      "codigo_registro_ans": "ANS-3423",
-      "id": 2
-    },
-    {
-      "id": 3,
-      "nome": "Plano Ouro",
-      "codigo_registro_ans": "ANS-100003"
-    },
-    {
-      "nome": "plano rubi",
-      "codigo_registro_ans": "ANS-433453",
-      "id": 4
-    },
-    {
-      "nome": "plano pedra",
-      "codigo_registro_ans": "ANS-213213",
-      "id": 5
-    },
-    {
-      "nome": "Plano Gold Plus",
-      "codigo_registro_ans": "ANS-123123",
-      "id": 6
-    }
+    {"id": 1, "nome":"Plano Bronze","codigo_registro_ans":"ANS-100001"},
+    {"id": 2, "nome":"Plano Prata","codigo_registro_ans":"ANS-100002"},
+    {"id": 3, "nome":"Plano Ouro","codigo_registro_ans":"ANS-100003"}
   ],
   "beneficiarios": [
     {
@@ -35,6 +13,15 @@
       "status": "ATIVO",
       "planoId": 2,
       "data_cadastro": "2025-01-10T10:30:00Z"
+    },
+    {
+      "id": 2,
+      "nome_completo": "Ana Souza",
+      "cpf": "98765432100",
+      "data_nascimento": "1995-09-03",
+      "status": "ATIVO",
+      "planoId": 1,
+      "data_cadastro": "2025-02-15T11:00:00Z"
     },
     {
       "id": 3,

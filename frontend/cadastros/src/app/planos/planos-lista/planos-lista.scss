@@ -182,6 +182,7 @@
   }
 
   .no-data {
+    display: table-cell !important;
     text-align: center !important;
     padding: 80px 20px !important;
     color: #78909c !important;

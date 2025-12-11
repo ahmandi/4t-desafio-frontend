@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { AbstractControl, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { BeneficiarioService, Beneficiario } from '../beneficiarios.service';
 import { PlanoService, Plano } from '../../planos/planos.service';
@@ -11,16 +11,16 @@ import { ToastrService } from 'ngx-toastr';
   templateUrl: './beneficiario-form.html',
   styleUrl: './beneficiario-form.scss',
 })
-export class BeneficiarioFormComponent {
+export class BeneficiarioFormComponent implements OnInit {
   form!: FormGroup;
   planos: Plano[] = [];
 
   isEditing = false;
-  beneficiarioId!: number;
-
+  beneficiarioId?: number;
   loading = false;
 
   maxDate = new Date().toISOString().split('T')[0];
+  maxDateObj = new Date();
 
   constructor(
     private fb: FormBuilder,
@@ -31,34 +31,24 @@ export class BeneficiarioFormComponent {
     private toastr: ToastrService
   ) {}
 
-    ngOnInit(): void {
-    this.setupForm();
+  ngOnInit(): void {
+    this.initForm();
     this.loadPlanos();
     this.checkEditMode();
-
-    this.form.get('cpf')?.valueChanges.subscribe(v => {
-  console.log('Valor no form:', v);
-});
   }
 
-  setupForm(): void {
+  private initForm(): void {
     this.form = this.fb.group({
-      nome_completo: ['', Validators.required],
-      cpf: ['',
-        [
-          Validators.required,
-          Validators.minLength(14),
-          this.cpfValidator(),
-        ]
-      ],
-      data_nascimento: ['', Validators.required],
-      planoId: ['', Validators.required],
-      status: ['ATIVO', Validators.required],
+      nome_completo: ['', [Validators.required]],
+      cpf: ['', [Validators.required, Validators.minLength(11), Validators.maxLength(11), this.cpfValidator()]],
+      data_nascimento: ['', [Validators.required]],
+      planoId: ['', [Validators.required]],
+      status: ['ATIVO', [Validators.required]],
       data_cadastro: ['']
     });
   }
 
-  checkEditMode(): void {
+  private checkEditMode(): void {
     const idParam = this.route.snapshot.paramMap.get('id');
 
     if (idParam) {
@@ -70,27 +60,36 @@ export class BeneficiarioFormComponent {
 
   loadPlanos(): void {
     this.planoService.getPlanos().subscribe({
-      next: planos => {
-        this.planos = [...planos].sort((a, b) => a.id - b.id);
+      next: (planos) => {
+        this.planos = [...planos].sort((a, b) => a.nome.localeCompare(b.nome));
       },
-      error: () => {
+      error: (err) => {
+        console.error('Erro ao carregar planos', err);
         this.toastr.error('Erro ao carregar planos.');
       }
     });
   }
 
-  loadBeneficiario(id: number): void {
+  private loadBeneficiario(id: number): void {
     this.loading = true;
 
     this.beneficiarioService.getBeneficiario(id).subscribe({
-      next: (data) => {
-        this.form.patchValue(data);
-      },
-      error: () => {
-        this.toastr.error('Erro ao carregar beneficiários.');
-      },
-      complete: () => {
+      next: (beneficiario) => {
+        this.form.patchValue({
+          nome_completo: beneficiario.nome_completo,
+          cpf: beneficiario.cpf,
+          data_nascimento: new Date(beneficiario.data_nascimento),
+          planoId: beneficiario.planoId,
+          status: beneficiario.status,
+          data_cadastro: beneficiario.data_cadastro
+        });
         this.loading = false;
+      },
+      error: (err) => {
+        console.error('Erro ao carregar beneficiário', err);
+        this.toastr.error('Não foi possível carregar o beneficiário.');
+        this.loading = false;
+        this.router.navigate(['/beneficiarios']);
       }
     });
   }
@@ -98,30 +97,53 @@ export class BeneficiarioFormComponent {
   onSubmit(): void {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
+      this.toastr.warning('Por favor, preencha todos os campos corretamente.');
       return;
     }
 
-    const payload: Beneficiario = this.form.value;
+    this.loading = true;
+    const formValue = this.form.value;
 
-    if (!this.isEditing) {
-      payload.data_cadastro = new Date().toISOString().split('T')[0];
+    const dataNascimento = formValue.data_nascimento instanceof Date
+      ? formValue.data_nascimento.toISOString().split('T')[0]
+      : formValue.data_nascimento;
 
-      this.beneficiarioService.createBeneficiario(payload).subscribe({
-        next: () => this.router.navigate(['/beneficiarios']),
-        error: () => this.toastr.error('Erro ao criar beneficiário.'),
-        complete: () => { this.toastr.success('Beneficiário criado com sucesso!')}
+    const payload: Beneficiario = {
+      ...formValue,
+      data_nascimento: dataNascimento,
+      data_cadastro: this.isEditing
+        ? formValue.data_cadastro
+        : new Date().toISOString().split('T')[0]
+    };
+
+    if (this.isEditing && this.beneficiarioId != null) {
+      this.beneficiarioService.updateBeneficiario(this.beneficiarioId, payload).subscribe({
+        next: () => {
+          this.toastr.success('Beneficiário atualizado com sucesso!');
+          this.router.navigate(['/beneficiarios']);
+        },
+        error: (err) => {
+          console.error('Erro ao atualizar beneficiário', err);
+          this.toastr.error('Erro ao atualizar beneficiário.');
+          this.loading = false;
+        }
       });
-
-      return;
+    } else {
+      this.beneficiarioService.createBeneficiario(payload).subscribe({
+        next: () => {
+          this.toastr.success('Beneficiário criado com sucesso!');
+          this.router.navigate(['/beneficiarios']);
+        },
+        error: (err) => {
+          console.error('Erro ao criar beneficiário', err);
+          this.toastr.error('Erro ao criar beneficiário.');
+          this.loading = false;
+        }
+      });
     }
-
-    this.beneficiarioService.updateBeneficiario(this.beneficiarioId, payload).subscribe({
-      next: () => this.router.navigate(['/beneficiarios']),
-      error: () => this.toastr.error('Erro ao editar beneficiário.')
-    });
   }
 
-  cpfValidator() {
+  private cpfValidator() {
     return (control: AbstractControl) => {
       const value = (control.value || '').replace(/\D/g, '');
 
@@ -144,5 +166,25 @@ export class BeneficiarioFormComponent {
       return null;
     };
   }
+
+  onMask(event: any) {
+    let v = event.target.value.replace(/\D/g, '');
+
+    if (v.length > 2) v = v.replace(/(\d{2})/, '$1/');
+    if (v.length > 5) v = v.replace(/(\d{2})\/(\d{2})/, '$1/$2/');
+    if (v.length > 10) v = v.slice(0, 10);
+
+    event.target.value = v;
+
+    if (v.length === 10) {
+      const [dia, mes, ano] = v.split('/').map(Number);
+      const parsed = new Date(ano, mes - 1, dia);
+
+      if (!isNaN(parsed.getTime())) {
+        this.form.get('data_nascimento')?.setValue(parsed);
+      }
+    }
+  }
+
 
 }

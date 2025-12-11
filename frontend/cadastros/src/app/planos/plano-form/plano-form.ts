@@ -32,13 +32,7 @@ export class PlanoFormComponent implements OnInit {
   private initForm(): void {
     this.form = this.fb.group({
       nome: ['', [Validators.required, Validators.minLength(3)]],
-      codigo_registro_ans: [
-        '',
-        [
-          Validators.required,
-          Validators.pattern(/^\d{6}$/)
-        ]
-      ]
+      codigo_registro_ans: ['', [Validators.required, Validators.pattern(/^\d{6}$/)]]
     });
   }
 
