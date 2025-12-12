@@ -93,6 +93,8 @@ npm test
    ```bash
    docker-compose up -d
    ```
+   
+   * Esta será a maneira mais fácil de rapidamente fazer o projeto rodar!
 
 ## Cobertura de Testes
 
