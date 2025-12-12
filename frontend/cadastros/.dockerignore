@@ -1,0 +1,34 @@
+# Dependências
+node_modules
+npm-debug.log
+yarn-error.log
+
+# Build outputs
+dist
+.angular
+.nx
+
+# IDEs
+.idea
+.vscode
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testes
+coverage
+
+.git
+.gitignore
+*.log
+e2e
+
+# Outros
+.editorconfig
+.eslintrc.json
+karma.conf.js
+tsconfig.spec.json

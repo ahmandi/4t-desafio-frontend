@@ -1,0 +1,35 @@
+services:
+  frontend:
+    container_name: cadastros-frontend
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "4200:80"
+    depends_on:
+      - api
+    networks:
+      - app-network
+    restart: unless-stopped
+
+  api:
+    container_name: cadastros-api
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - ./mock-api:/app
+    ports:
+      - "3000:3000"
+    command: sh -c "npm install -g json-server && json-server db.json --port 3000 --host 0.0.0.0"
+    networks:
+      - app-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3000/planos"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+networks:
+  app-network:
+    driver: bridge

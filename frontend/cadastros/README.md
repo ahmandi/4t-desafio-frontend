@@ -86,6 +86,14 @@ Execute:
 npm test
 ```
 
+## Execução com Docker
+
+1. Certifique-se de ter Docker instalado
+2. Na raiz do projeto:
+   ```bash
+   docker-compose up -d
+   ```
+
 ## Cobertura de Testes
 
 * Serviços: Testes de chamadas HTTP com HttpClientTestingModule

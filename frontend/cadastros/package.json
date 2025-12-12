@@ -1,13 +1,18 @@
 {
   "name": "cadastros",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "build:docker": "ng build --configuration=production --no-ssr --no-prerender",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "mock-api": "json-server --watch mock-api/db.json"
+  },
+    "engines": {
+    "node": ">=20.19.0",
+    "npm": ">=9.0.0"
   },
   "prettier": {
     "printWidth": 100,
